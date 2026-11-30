@@ -342,14 +342,15 @@ input {
    ========================================================================== */
 
 .hero-section {
-  padding-top: clamp(44px, 6.5vw, 84px);
-  padding-bottom: clamp(40px, 5.5vw, 68px);
+  padding-top: clamp(48px, 6.5vw, 88px);
+  padding-bottom: clamp(44px, 6vw, 76px);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
-  gap: clamp(32px, 5vw, 68px);
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+  gap: clamp(32px, 5vw, 64px);
   align-items: center;
 }
 
@@ -547,95 +548,38 @@ input {
   height: 14px;
 }
 
-/* Editorial Silicon Die Figure */
-.hero-figure {
-  margin: 0;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-lg);
-  padding: 12px;
-  box-shadow: var(--shadow-figure);
-  transition: transform var(--duration-med) var(--ease-out), box-shadow var(--duration-med) var(--ease-out);
-}
-
-.hero-figure:hover {
-  transform: translateY(-2px);
-}
-
-.figure-frame {
-  position: relative;
-  border-radius: calc(var(--radius-lg) - 5px);
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background-color: hsl(214, 42%, 14%);
-}
-
-.figure-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 600ms var(--ease-out);
-}
-
-.hero-figure:hover .figure-frame img {
-  transform: scale(1.025);
-}
-
-.figure-caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 12px;
-  padding: 11px 4px 2px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--ink-muted);
-  letter-spacing: 0.015em;
-}
-
-.figure-caption-tag {
-  color: var(--ink-secondary);
-  font-weight: 500;
-}
-
-/* ==========================================================================
-   Metrics Strip — Quiet Editorial Hairline Row
-   ========================================================================== */
-
-.metrics-strip {
-  border-top: 1px solid var(--border-hairline);
-  border-bottom: 1px solid var(--border-hairline);
-  background-color: var(--bg-surface);
-}
-
-.metrics-grid {
+/* Editorial 2x2 Research Highlights Ledger */
+.hero-ledger {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
 }
 
-.metric-item {
+.ledger-item {
   padding: 24px 22px;
-  border-right: 1px solid var(--border-hairline);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
-.metric-item:first-child {
-  padding-left: 0;
+.ledger-item:nth-child(odd) {
+  border-right: 1px solid var(--border-hairline);
 }
 
-.metric-item:last-child {
-  border-right: none;
-  padding-right: 0;
+.ledger-item:nth-child(1),
+.ledger-item:nth-child(2) {
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .metric-value {
   font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 2.6vw, 2.05rem);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   color: var(--ink-primary);
   font-variant-numeric: tabular-nums;
@@ -646,13 +590,13 @@ input {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--accent-copper);
-  margin-left: 3px;
+  margin-left: 4px;
 }
 
 .metric-label {
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   color: var(--ink-secondary);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* ==========================================================================
@@ -1495,33 +1439,11 @@ input {
 @media (max-width: 960px) {
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
   }
 
-  .hero-figure {
-    max-width: 540px;
-  }
-
-  .metrics-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .metric-item {
+  .ledger-item {
     padding: 20px 18px;
-  }
-
-  .metric-item:nth-child(odd) {
-    padding-left: 0;
-  }
-
-  .metric-item:nth-child(even) {
-    border-right: none;
-    padding-right: 0;
-  }
-
-  .metric-item:nth-child(1),
-  .metric-item:nth-child(2) {
-    border-bottom: 1px solid var(--border-hairline);
   }
 
   .research-cards {
